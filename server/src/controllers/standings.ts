@@ -237,40 +237,10 @@ export const getTeamDetails = async (req: Request, res: Response, next: NextFunc
             .select('playerId gameweeks.id gameweeks.points gameweeks.stats')
             .lean();
 
-        const allPsMap = new Map();
-        allPlayerStats.forEach(ps => allPsMap.set(ps.playerId, ps));
+        const allGwLookup = new Map<number, Map<number, { points: number; minutes: number }>>();
+        allPlayerStats.forEach(ps => allGwLookup.set(ps.playerId, buildGameweekLookup(ps.gameweeks)));
 
-        const computeScore = (picks: any[], gwId: number, psMap: Map<any, any>) => {
-            let score = 0;
-            let captainPlayed = false;
-
-            const captainPick = picks.find(p => p.isCaptain);
-            if (captainPick) {
-                const cStats = psMap.get(captainPick.playerId);
-                if (cStats && cStats.gameweeks) {
-                    if (getGameweekMinutes(cStats.gameweeks, gwId) > 0) {
-                        captainPlayed = true;
-                    }
-                }
-            }
-
-            picks.forEach(pick => {
-                if (!pick.isStarting) return;
-
-                const statsDoc = psMap.get(pick.playerId);
-                if (statsDoc && statsDoc.gameweeks) {
-                    const pts = getGameweekPoints(statsDoc.gameweeks, gwId);
-                    if (pts > 0) {
-                        score += pick.isCaptain && captainPlayed
-                            ? pts * 2
-                            : (pick.isViceCaptain && !captainPlayed ? pts * 2 : pts);
-                    }
-                }
-            });
-            return score;
-        };
-
-        const allGwScores = teamPicksList.map(picks => computeScore(picks, targetGw, allPsMap));
+        const allGwScores = teamPicksList.map(picks => computeTeamGwScore(picks, targetGw, allGwLookup));
         let avg = "0.00";
         let highest = 0;
         if (allGwScores.length > 0) {
@@ -364,10 +334,12 @@ export const getTeamDetails = async (req: Request, res: Response, next: NextFunc
                 gwPoints = getGameweekPoints(ps.gameweeks, targetGw);
             }
 
-            if (pick.isCaptain && captainPlayed) {
-                gwPoints *= 2;
-            } else if (pick.isViceCaptain && !captainPlayed) {
-                gwPoints *= 2;
+            if (pick.isStarting) {
+                if (pick.isCaptain && captainPlayed) {
+                    gwPoints *= 2;
+                } else if (pick.isViceCaptain && !captainPlayed) {
+                    gwPoints *= 2;
+                }
             }
 
             // Determine auto-sub in/out by comparing preAutoSubPicks with picks
@@ -523,7 +495,7 @@ export const getTeamDetails = async (req: Request, res: Response, next: NextFunc
                 const sumGwPoints = (fullPs && (fullPs as any).gameweeks)
                     ? (fullPs as any).gameweeks.reduce((acc: number, gw: any) => acc + (Number(gw.points) || 0), 0)
                     : 0;
-                (overallStats as any).total_point = ((fullPs as any)?.totalPoints && (fullPs as any).totalPoints > 0)
+                (overallStats as any).total_point = (fullPs && typeof (fullPs as any).totalPoints === 'number')
                     ? (fullPs as any).totalPoints
                     : sumGwPoints;
 
@@ -1063,7 +1035,7 @@ export const getManagerOverview = async (req: Request, res: Response, next: Next
             const sumGwPts = (ps && Array.isArray(ps.gameweeks))
                 ? ps.gameweeks.reduce((acc: number, gw: any) => acc + (Number(gw.points) || 0), 0)
                 : 0;
-            const totalSeasonPoints = (ps && typeof ps.totalPoints === "number" && ps.totalPoints > 0)
+            const totalSeasonPoints = (ps && typeof ps.totalPoints === "number")
                 ? ps.totalPoints
                 : sumGwPts;
 
@@ -1083,10 +1055,12 @@ export const getManagerOverview = async (req: Request, res: Response, next: Next
                 gwPoints = getGameweekPoints(ps.gameweeks, targetGw);
             }
 
-            if (pick.isCaptain && captainPlayed) {
-                gwPoints *= 2;
-            } else if (pick.isViceCaptain && !captainPlayed) {
-                gwPoints *= 2;
+            if (pick.isStarting) {
+                if (pick.isCaptain && captainPlayed) {
+                    gwPoints *= 2;
+                } else if (pick.isViceCaptain && !captainPlayed) {
+                    gwPoints *= 2;
+                }
             }
 
             return {
@@ -1128,41 +1102,12 @@ export const getManagerOverview = async (req: Request, res: Response, next: Next
         const allHistoryPicks = history.flatMap(h => h.picks);
         const allHistoryPlayerIds = [...new Set(allHistoryPicks.map(p => p.playerId))];
         const historyPlayerStats = await PlayerStats.find({ playerId: { $in: allHistoryPlayerIds } }).lean();
-        const historyPsMap = new Map(historyPlayerStats.map(ps => [ps.playerId, ps]));
-
-        const computeHistoryScore = (picks: any[], gwId: number) => {
-            let score = 0;
-            let capPlayed = false;
-
-            const capPick = picks.find(p => p.isCaptain);
-            if (capPick) {
-                const cStats = historyPsMap.get(capPick.playerId);
-                if (cStats && cStats.gameweeks) {
-                    if (getGameweekMinutes(cStats.gameweeks, gwId) > 0) {
-                        capPlayed = true;
-                    }
-                }
-            }
-
-            picks.forEach(pick => {
-                if (!pick.isStarting) return;
-
-                const statsDoc = historyPsMap.get(pick.playerId);
-                if (statsDoc && statsDoc.gameweeks) {
-                    const pts = getGameweekPoints(statsDoc.gameweeks, gwId);
-                    if (pts > 0) {
-                        score += pick.isCaptain && capPlayed
-                            ? pts * 2
-                            : (pick.isViceCaptain && !capPlayed ? pts * 2 : pts);
-                    }
-                }
-            });
-            return score;
-        };
+        const historyGwLookup = new Map<number, Map<number, { points: number; minutes: number }>>();
+        historyPlayerStats.forEach(ps => historyGwLookup.set(ps.playerId, buildGameweekLookup(ps.gameweeks)));
 
         const historyList = history.map(h => ({
             gameweek: h.gameweek,
-            points: computeHistoryScore(h.picks, h.gameweek),
+            points: computeTeamGwScore(h.picks, h.gameweek, historyGwLookup),
         })).sort((a, b) => a.gameweek - b.gameweek);
 
         // Add current gameweek to history if it has picks and is not already in history list

@@ -6,38 +6,7 @@ import { H2HFixture } from '../models/H2HFixture';
 import { PlayerStats } from '../models/PlayerStats';
 import { Gameweek } from '../models/Gameweek';
 import { buildGameweekLookup } from './players';
-
-// Helper: compute a single team's GW points from picks + a prebuilt
-// player -> gwId -> {points, minutes} lookup map (no per-pick array scans).
-function computePicksPoints(picks: any[], gameweek: number, gwLookupByPlayer: Map<number, Map<number, { points: number; minutes: number }>>): number {
-    if (!picks || !picks.length) return 0;
-
-    // Check if captain played
-    const captainPick = picks.find((p: any) => p.isCaptain);
-    let captainPlayed = false;
-    if (captainPick) {
-        captainPlayed = (gwLookupByPlayer.get(captainPick.playerId)?.get(gameweek)?.minutes || 0) > 0;
-    }
-
-    let gwScore = 0;
-    for (const pick of picks) {
-        if (!pick.isStarting) continue;
-        const entry = gwLookupByPlayer.get(pick.playerId)?.get(gameweek);
-        if (!entry) continue;
-
-        let pts = entry.points;
-        if (pts === 0) continue;
-
-        if (pick.isCaptain && captainPlayed) {
-            pts *= 2;
-        } else if (pick.isViceCaptain && !captainPlayed) {
-            pts *= 2;
-        }
-        gwScore += pts;
-    }
-
-    return gwScore;
-}
+import { computeTeamGwScore } from '../lib/fantasyScore';
 
 // H2H GW-points are derived from the same PlayerStats/teams data and complete
 // only when a GW completes, so cache per-league results briefly like standings.
@@ -122,7 +91,7 @@ export async function getLeagueAllGWPoints(league: any, includeCurrentGw: boolea
         const teamPoints = new Map<string, number>();
         const picksMap = picksByGwByTeam.get(gw) || new Map<string, any[]>();
         for (const teamId of teamIds) {
-            teamPoints.set(teamId, computePicksPoints(picksMap.get(teamId) || [], gw, gwLookupByPlayer));
+            teamPoints.set(teamId, computeTeamGwScore(picksMap.get(teamId) || [], gw, gwLookupByPlayer));
         }
         gwPoints.set(gw, teamPoints);
     }

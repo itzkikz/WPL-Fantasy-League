@@ -39,11 +39,12 @@ export const computeTeamGwScore = (picks: any[], gwId: number, gwLookupByPlayer:
         const entry = gwLookupByPlayer.get(pick.playerId)?.get(gwId);
         if (!entry) return;
         const pts = entry.points;
-        if (pts > 0) {
-            score += pick.isCaptain && captainPlayed
-                ? pts * 2
-                : (pick.isViceCaptain && !captainPlayed ? pts * 2 : pts);
-        }
+        if (pts === 0) return;
+        // Negative points (cards, penalty misses) must count too, and the
+        // captain/vice multiplier applies to them as well.
+        score += pick.isCaptain && captainPlayed
+            ? pts * 2
+            : (pick.isViceCaptain && !captainPlayed ? pts * 2 : pts);
     });
     return score;
 };
@@ -168,9 +169,9 @@ export const buildFantasyTeamGamewiseRows = async (): Promise<FantasyTeamGamewis
                     outfielderBlock: stats.outfielderBlock || 0,
                     ballRecovery: stats.ballRecovery || 0,
                     interceptions: stats.interceptionWon || 0,
-                    points: pick.isCaptain && captainPlayed
+                    points: pick.isCaptain && captainPlayed && pick.isStarting
                         ? basePoints * 2
-                        : pick.isViceCaptain && !captainPlayed
+                        : pick.isViceCaptain && !captainPlayed && pick.isStarting
                         ? basePoints * 2
                         : basePoints,
                 });
