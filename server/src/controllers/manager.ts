@@ -4,7 +4,8 @@ import dayjs from "dayjs";
 import { FantasyTeam } from "../models/FantasyTeam";
 import { TeamDetails } from "../types/standings";
 import { convertToFormation } from "../lib/formatter/lineupFormatter";
-import { aggregateMatchStats, getGameweekPoints, getGameweekMinutes, getGameweekStats, getGameweekForm, getGameweekEntries, getGameweekBreakdown, buildCurrentWeek } from "./players";
+import { aggregateMatchStats, getGameweekPoints, getGameweekMinutes, getGameweekStats, getGameweekForm, getGameweekEntries, getGameweekBreakdown, buildCurrentWeek, buildGameweekLookup } from "./players";
+import { computeTeamGwScore } from "../lib/fantasyScore";
 import { validateAndApplySwap } from "../lib/validators/substitution";
 import { getSeasonPointsBreakdown, getDefensiveContributionPoints } from "../lib/points";
 import { Substitution as SubstitutionType } from "../types/manager";
@@ -147,10 +148,12 @@ export const details = async (req: Request, res: Response, next: NextFunction) =
         gwPoints = getGameweekPoints(ps.gameweeks, targetGw);
       }
 
-      if (pick.isCaptain && captainPlayed) {
-        gwPoints *= 2;
-      } else if (pick.isViceCaptain && !captainPlayed) {
-        gwPoints *= 2;
+      if (pick.isStarting) {
+        if (pick.isCaptain && captainPlayed) {
+          gwPoints *= 2;
+        } else if (pick.isViceCaptain && !captainPlayed) {
+          gwPoints *= 2;
+        }
       }
 
       return {
@@ -1026,42 +1029,13 @@ export const dashboard = async (req: Request, res: Response, next: NextFunction)
         .select('playerId totalPoints gameweeks.id gameweeks.points')
         .lean()
     ]);
-    const historyPsMap = new Map(historyPlayerStats.map(ps => [ps.playerId, ps]));
-
-    const computeHistoryScore = (picks: any[], gwId: number) => {
-      let score = 0;
-      let captainPlayed = false;
-
-      const captainPick = picks.find(p => p.isCaptain);
-      if (captainPick) {
-        const cStats = historyPsMap.get(captainPick.playerId);
-        if (cStats && cStats.gameweeks) {
-          if (getGameweekMinutes(cStats.gameweeks, gwId) > 0) {
-            captainPlayed = true;
-          }
-        }
-      }
-
-      picks.forEach(pick => {
-        if (!pick.isStarting) return;
-
-        const statsDoc = historyPsMap.get(pick.playerId);
-        if (statsDoc && statsDoc.gameweeks) {
-          const pts = getGameweekPoints(statsDoc.gameweeks, gwId);
-          if (pts > 0) {
-            score += pick.isCaptain && captainPlayed
-              ? pts * 2
-              : (pick.isViceCaptain && !captainPlayed ? pts * 2 : pts);
-          }
-        }
-      });
-      return score;
-    };
+    const historyGwLookup = new Map<number, Map<number, { points: number; minutes: number }>>();
+    historyPlayerStats.forEach(ps => historyGwLookup.set(ps.playerId, buildGameweekLookup(ps.gameweeks)));
 
     const recentGameweeks = fantasyTeam
       ? history.map(h => ({
           gameweek: h.gameweek,
-          points: computeHistoryScore(h.picks, h.gameweek),
+          points: computeTeamGwScore(h.picks, h.gameweek, historyGwLookup),
         })).sort((a, b) => a.gameweek - b.gameweek)
       : [];
 
@@ -1354,7 +1328,7 @@ export const dashboard = async (req: Request, res: Response, next: NextFunction)
     // 11. Season Stats
     let highestGWScore = 0;
     history.forEach((h: any) => {
-      const score = computeHistoryScore(h.picks, h.gameweek);
+      const score = computeTeamGwScore(h.picks, h.gameweek, historyGwLookup);
       if (score > highestGWScore) highestGWScore = score;
     });
     if (currentGwPoints > highestGWScore) highestGWScore = currentGwPoints;

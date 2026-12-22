@@ -140,18 +140,18 @@
     "semantic_hash": "1cb4a42da071bf56845b19e278b49518"
   },
   "server/package.json": {
-    "mtime": 1789022394.714112,
+    "mtime": 1790158524.209428,
     "ast_hash": "9486bd75f4066421f1e8482feb5fae2e",
     "semantic_hash": ""
   },
   "server/src/config/db.ts": {
-    "mtime": 1781534997.1195753,
-    "ast_hash": "f2a6b80049b7c649aaf03db1a23148bb",
-    "semantic_hash": "f2a6b80049b7c649aaf03db1a23148bb"
+    "mtime": 1790166008.672169,
+    "ast_hash": "e5ab4eef119b3b837cbbaa532aa14d1e",
+    "semantic_hash": ""
   },
   "server/src/controllers/admin.ts": {
-    "mtime": 1789537923.1783752,
-    "ast_hash": "d1b424ce25e33605302bd8ffa437e02e",
+    "mtime": 1790165992.9869952,
+    "ast_hash": "2a852e0c3b6bbb434ec3e8bb44e242e1",
     "semantic_hash": ""
   },
   "server/src/controllers/auth.ts": {
@@ -165,13 +165,13 @@
     "semantic_hash": "b4a779c845aa05620f69e7c348b4fe36"
   },
   "server/src/controllers/h2h.ts": {
-    "mtime": 1790153322.2346494,
-    "ast_hash": "38a77f090c3a5da0c0d09c026a2c0b10",
+    "mtime": 1797955528.8515942,
+    "ast_hash": "680157e4225b784e7ab9997c4db270d6",
     "semantic_hash": ""
   },
   "server/src/controllers/manager.ts": {
-    "mtime": 1790153290.561267,
-    "ast_hash": "c06520ec359fa6031128af51824fa87a",
+    "mtime": 1797955560.3132203,
+    "ast_hash": "523c3907b00d13ad44a625742a339682",
     "semantic_hash": ""
   },
   "server/src/controllers/notification.ts": {
@@ -180,8 +180,8 @@
     "semantic_hash": ""
   },
   "server/src/controllers/players.ts": {
-    "mtime": 1790153149.9878554,
-    "ast_hash": "7ad59031640f4927ec3049b22e4d3597",
+    "mtime": 1790166269.4513364,
+    "ast_hash": "59deea070d101db0b88214b918dde8ea",
     "semantic_hash": ""
   },
   "server/src/controllers/sheetController.ts": {
@@ -190,8 +190,8 @@
     "semantic_hash": ""
   },
   "server/src/controllers/standings.ts": {
-    "mtime": 1790153177.8633492,
-    "ast_hash": "812c2f56a4fb1a096c2e1364af8c5844",
+    "mtime": 1797955538.4486463,
+    "ast_hash": "ed1b367876494a8ebca989e691e9032f",
     "semantic_hash": ""
   },
   "server/src/controllers/syncController.ts": {
@@ -200,7 +200,7 @@
     "semantic_hash": "51d14a1091890d45f950d6931be0c22b"
   },
   "server/src/index.ts": {
-    "mtime": 1786427571.4734862,
+    "mtime": 1790158524.2244303,
     "ast_hash": "f7e10b03283422a6b72921778ac11cef",
     "semantic_hash": ""
   },
@@ -265,14 +265,14 @@
     "semantic_hash": "6eb134600f0e1d913763f99641cefdd0"
   },
   "server/src/models/FantasyTeam.ts": {
-    "mtime": 1785856593.9947877,
+    "mtime": 1790158524.2404234,
     "ast_hash": "1056816a203c2b5fb463dfa906779f5d",
     "semantic_hash": ""
   },
   "server/src/models/Fixture.ts": {
-    "mtime": 1783609654.348406,
-    "ast_hash": "d9f855ded10dec783d281be98073784f",
-    "semantic_hash": "d9f855ded10dec783d281be98073784f"
+    "mtime": 1790158524.2604237,
+    "ast_hash": "0de0272b6af3bc082b81a84b822276cd",
+    "semantic_hash": ""
   },
   "server/src/models/Gameweek.ts": {
     "mtime": 1782552548.7023952,
@@ -310,8 +310,8 @@
     "semantic_hash": ""
   },
   "server/src/models/PlayerStats.ts": {
-    "mtime": 1785764255.529659,
-    "ast_hash": "f721329109a258c523a91d7a861969c9",
+    "mtime": 1790158524.2754247,
+    "ast_hash": "e51fa755ecb32a4266be59298775747d",
     "semantic_hash": ""
   },
   "server/src/models/Season.ts": {
@@ -460,8 +460,8 @@
     "semantic_hash": ""
   },
   "server/src/types/standings.ts": {
-    "mtime": 1786206000.2796319,
-    "ast_hash": "47dab54885f3751df2df5d094772be28",
+    "mtime": 1790160449.5248587,
+    "ast_hash": "50dd162200f3c75caabbdd54e1e2b3a4",
     "semantic_hash": ""
   },
   "server/src/types/users.ts": {
@@ -755,8 +755,8 @@
     "semantic_hash": ""
   },
   "ui/src/components/layouts/MainLayout.tsx": {
-    "mtime": 1788117477.4994428,
-    "ast_hash": "a7a64a1a6374947ae2594e073d45b2e1",
+    "mtime": 1790158524.2774234,
+    "ast_hash": "3efa4bfec4361b047c907fd16c2e78e5",
     "semantic_hash": ""
   },
   "ui/src/components/player/PlayerDetails.tsx": {
@@ -835,7 +835,7 @@
     "semantic_hash": ""
   },
   "ui/src/features/home/queries.ts": {
-    "mtime": 1789537347.5202587,
+    "mtime": 1790158524.2784226,
     "ast_hash": "13f38bd58eb171763ef9fad1b0b36343",
     "semantic_hash": ""
   },
@@ -850,7 +850,7 @@
     "semantic_hash": "b750e60b76da8a4d713ce676e69d37bb"
   },
   "ui/src/features/manager/hooks.ts": {
-    "mtime": 1762150295.9156084,
+    "mtime": 1790158524.2814212,
     "ast_hash": "5bec4f40bced12b647b8edc5fc49380c",
     "semantic_hash": "5bec4f40bced12b647b8edc5fc49380c"
   },
@@ -910,7 +910,7 @@
     "semantic_hash": ""
   },
   "ui/src/features/standings/hooks.ts": {
-    "mtime": 1785907540.8480227,
+    "mtime": 1790158524.2934303,
     "ast_hash": "a31e860aa045e91d38ef95774d5db517",
     "semantic_hash": ""
   },
@@ -945,7 +945,7 @@
     "semantic_hash": "26b52b12fa2fcbab003d3f2f7214b0b1"
   },
   "ui/src/main.tsx": {
-    "mtime": 1789537347.5391293,
+    "mtime": 1790158524.308422,
     "ast_hash": "68acde2856d025d43443d8fcf19547cb",
     "semantic_hash": ""
   },
@@ -960,7 +960,7 @@
     "semantic_hash": ""
   },
   "ui/src/pages/Manager/MyTeamPage.tsx": {
-    "mtime": 1786259678.453866,
+    "mtime": 1790158524.32647,
     "ast_hash": "75f3f327b8d6b435f685496744a38d95",
     "semantic_hash": ""
   },
@@ -990,12 +990,12 @@
     "semantic_hash": ""
   },
   "ui/src/pages/Settings/Settings.tsx": {
-    "mtime": 1786903280.793012,
+    "mtime": 1790158524.342002,
     "ast_hash": "fabb8eb0dc55b9c1c2b0c94508acbaa3",
     "semantic_hash": ""
   },
   "ui/src/pages/Standings/StandingsPage.tsx": {
-    "mtime": 1789537347.5421357,
+    "mtime": 1790158524.3457036,
     "ast_hash": "63cda506f64b89681e5f161bf1782467",
     "semantic_hash": ""
   },
@@ -1015,7 +1015,7 @@
     "semantic_hash": ""
   },
   "ui/src/routeTree.gen.ts": {
-    "mtime": 1788847083.6305778,
+    "mtime": 1790158525.2225296,
     "ast_hash": "93278df8fdbd1b640c54b6ac92d9a14d",
     "semantic_hash": ""
   },
@@ -1025,7 +1025,7 @@
     "semantic_hash": "ef335337c53623a033084ee270a739e2"
   },
   "ui/src/routes/ProtectedRoute.tsx": {
-    "mtime": 1786254193.1777015,
+    "mtime": 1790158524.4102786,
     "ast_hash": "8b21fd7eaa0d9a008b92961dbc9b6899",
     "semantic_hash": ""
   },
@@ -1125,8 +1125,8 @@
     "semantic_hash": "484b943a07f97e57d04b22b5cf45e27d"
   },
   "ui/src/routes/h2h.lazy.tsx": {
-    "mtime": 1788799311.8027337,
-    "ast_hash": "6cbe5b1b04bbe9aed914a6c5316da932",
+    "mtime": 1790158524.3816457,
+    "ast_hash": "4d440a835ef0d129b191c5c9a8906349",
     "semantic_hash": ""
   },
   "ui/src/routes/h2h.tsx": {
@@ -1820,8 +1820,8 @@
     "semantic_hash": ""
   },
   "ui/src/routes/facts.lazy.tsx": {
-    "mtime": 1786091495.171467,
-    "ast_hash": "28c2d96567bbb6e4999120035ff6ebe8",
+    "mtime": 1790158524.3800526,
+    "ast_hash": "70674d1a453cc5a9da3b7ab04367928a",
     "semantic_hash": ""
   },
   "ui/src/routes/facts.tsx": {
@@ -1830,8 +1830,8 @@
     "semantic_hash": ""
   },
   "server/src/lib/fantasyScore.ts": {
-    "mtime": 1790153158.1310115,
-    "ast_hash": "3f298fcbd63befc0779fdd3649939cb9",
+    "mtime": 1797955528.8515942,
+    "ast_hash": "891333ee1e1b579537cfbf5b9bc00b71",
     "semantic_hash": ""
   },
   "ui/src/routes/admin/sheets.lazy.tsx": {
